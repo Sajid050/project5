@@ -1,19 +1,27 @@
-name: Project18
+name: Project 7: Terraform Validation
 
 on:
   push:
     branches:
       - main
+      - feature-*
 
 jobs:
-  apply:
+  validate:
     runs-on: ubuntu-latest
 
-    environment:
-      name: production
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Simulate Terraform Apply
-        run: echo "Terraform Apply Successful"
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate
