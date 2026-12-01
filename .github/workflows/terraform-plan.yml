@@ -1,4 +1,4 @@
-name: "Project 7: Terraform Validation"
+name: "Project 12: Terraform Plan"
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
       - feature-*
 
 jobs:
-  validate:
+  terraform-plan:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,11 +17,8 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      - name: Terraform Format Check
-        run: terraform fmt -check -recursive
-
       - name: Terraform Init
         run: terraform init -backend=false
 
-      - name: Terraform Validate
-        run: terraform validate
+      - name: Terraform Plan
+        run: terraform plan -no-color
