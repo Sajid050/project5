@@ -1,4 +1,4 @@
-name: Project 7: Terraform Validation
+name: "Project 7: Terraform Validation"
 
 on:
   push:
